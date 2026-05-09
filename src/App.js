@@ -1,25 +1,31 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useEffect, useState } from "react";
+import Sidebare from "./sidebar";
+import Content from "./content";
+import { MainContext } from "./contexts/MainContext";
+import { BrowserRouter } from "react-router-dom";
+// import Portal from "./Portal";
 
-function App() {
+const App = () => {
+  const [showMenu, setShowMenu] = useState(false);
+  useEffect(()=>{
+    if(window.innerWidth>700){setShowMenu(true)}
+    else{setShowMenu(false)}
+  },[])
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <BrowserRouter>
+    <div className="containerr">
+    
+      {/* {یک کانتکس را در اختیار این کامپوننت ها قرار دادیم} */}
+      <MainContext.Provider value={{showMenu,setShowMenu}}>
+      {/* <Portal/> */}
+      {/* نیازی به استفاده از پورتال نشده */}
+      
+      <Sidebare />
+      <Content />
+      </MainContext.Provider>
     </div>
-  );
+    </BrowserRouter>
+  )
 }
 
 export default App;

@@ -1,0 +1,85 @@
+body {
+  margin: 0;
+  font-family: "Lato", sans-serif;
+}
+
+.sidebar {
+  margin: 0;
+  padding: 0;
+  width: 200px;
+  background-color: #f1f1f1;
+  position: fixed;
+  height: 100%;
+  overflow: auto;
+  z-index: 1000;
+  transition: 0.5s;
+}
+
+.sidebar a {
+  display: block;
+  color: black;
+  padding: 16px;
+  text-decoration: none;
+}
+ 
+.sidebar a.active {
+  background-color: #04AA6D;
+  color: white;
+}
+.side{
+  width: 200px;
+  height: 100vh;
+}
+.sidebar a:hover:not(.active) {
+  background-color: #555;
+  color: white;
+  transition: 0.5s;
+}
+/* 
+div.content {
+  margin-left: 200px;
+  padding: 1px 16px;
+  height: 1000px;
+} */
+.content{
+  width:100%;
+  padding: 10px;
+  height: 100vh;
+}
+.containerr {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  width: 100%;
+  
+}
+@media screen and (min-width: 700px) {
+  .i{
+    display: none;
+  }
+
+  
+}
+@media screen and (max-width: 700px) {
+  .side{
+    position: absolute;
+    display: none;
+  }
+  .sidebar {
+    position: relative, fixed;
+    z-index: 1;
+    display: none;
+    
+  }
+  .table{
+    font-size:10px ;
+  }
+}
+.fa-trash{
+  color: rgb(224, 104, 104);
+  cursor: pointer;
+}
+.fa-pen-to-square{
+  color: rgb(227, 210, 140);
+  cursor: pointer;
+}
